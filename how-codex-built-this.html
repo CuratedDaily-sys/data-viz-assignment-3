@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI statement, design prompts, and verification for the DDF Funding Network.">
+  <title>How Codex built this · DDF Funding Network</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="./"><span class="network-mark" aria-hidden="true"></span>DDF Funding Network</a>
+      <nav aria-label="Site"><a href="./">← Back to visualization</a></nav>
+    </div>
+  </header>
+  <main class="article">
+    <p class="eyebrow">Assignment 3 · AI statement</p>
+    <h1>How Codex built this</h1>
+    <p class="subtitle">I used OpenAI Codex in place of Claude Code. I already had Codex skills and agents set up, so I could use the same workflow to read the Canvas assignment, check the source data, build the site, and run an independent usability pass. Codex wrote the HTML, CSS, JavaScript, and Python. It used the Canvas School Sweep skill and Chrome extension to read the assignment, the Playwright skill and Chromium to test the interface, and GitHub CLI to publish the site on GitHub Pages.</p>
+
+    <section aria-labelledby="prompts">
+      <h2 id="prompts">Prompts that shaped the design</h2>
+      <p>These excerpts cover my instructions to Codex and the follow-up prompts Codex gave its agents. I used the example’s prompt log as a reference for when to ask for a concrete change and how to check the result. <a href="https://ddf-constellation.vercel.app/how-claude-built-this.html">Reference prompt log</a></p>
+      <div class="prompt-card">
+        <h3>Keep the same network</h3>
+        <blockquote>“You don’t have to match his exactly as long as the same content if you have new improvements or creative ideas to make our submission standout.”</blockquote>
+        <p>Codex kept the reference programs and funders and placed them in separate columns. A named program stays visible while you trace its connections or select another funder.</p>
+      </div>
+      <div class="prompt-card">
+        <h3>Show what the funding figures measure</h3>
+        <blockquote>“Include the reference’s displayed quantitative/context data […] as optional separate detail fields for program/funder only, never used to infer edge amounts or sum.”</blockquote>
+        <p>Each line represents a roster entry. Reported amounts stay in the detail panel with their reporting basis. The comparison view marks shared funders with diamonds and lists their names alongside the two programs.</p>
+      </div>
+      <div class="prompt-card">
+        <h3>Give a first-time reader real tasks</h3>
+        <blockquote>“Test […] compare Humanity AI ↔ Artists Make Technology expected 5 shared and Ford expected 5 programs, filter &amp; reset, keyboard focus, and any layout clarity or defects.”</blockquote>
+        <p>The independent testing agent used this checklist to evaluate whether readers could find a funder, follow its programs, and get back to the full network. Search, a browsable directory, and named detail lists give the same information as the graph. The accessibility scan flagged program buttons whose accessible names omitted the visible abbreviations. Codex revised those names to start with the text readers see.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="verification">
+      <h2 id="verification">How accuracy and usability were checked</h2>
+      <ul>
+        <li><strong>Data.</strong> Codex rebuilt the roster from the reference and checked that it contains 13 programs, 81 funders including Doris Duke Foundation, and 111 memberships. It separately counted 797 unique co-funder pairs and confirmed that Ford and Mellon share three programs. <a href="./DATA.md">Data and verification notes</a></li>
+        <li><strong>Primary sources.</strong> The research agent checked selected rosters and program amounts against their publishers. For example, MacArthur lists all ten Humanity AI members, and Mozilla’s project page confirms all six organizations in Artists Make Technology. The Pathways roster shows why the snapshot date matters. DDF’s broader project page adds Prebys to the eight names in the reference’s 2024 article. Organization asset figures were carried over with their reporting basis. <a href="https://www.macfound.org/press/press-releases/humanity-ai-commits-500-million-to-build-a-people-centered-future-for-ai">Humanity AI</a> · <a href="https://www.mozillafoundation.org/en/what-we-do/artists-make-technology/">Artists Make Technology</a> · <a href="https://www.dorisduke.org/grants/projects/a-new-blueprint-for-progress">Pathways project page</a></li>
+        <li><strong>Browser checks.</strong> A separate Codex agent used desktop Chromium and a 390px iPhone-sized touch viewport to check search, navigation, filtering, reset, and comparison. The agent found five programs for Ford and the expected five shared funders between Humanity AI and Artists Make Technology. It also checked keyboard focus and ran axe-core. Verification was an automated browser walkthrough.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="shell footer"><a href="./">DDF Funding Network</a><a href="./data.json">Download the data</a></footer>
+</body>
+</html>

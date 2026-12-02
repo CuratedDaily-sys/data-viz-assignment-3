@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the programs, funders, and shared relationships in the Doris Duke Foundation funding network.">
+  <title>DDF Funding Network</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#explore">Skip to visualization</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="./" aria-label="DDF Funding Network home"><span class="network-mark" aria-hidden="true"></span>DDF Funding Network</a>
+      <nav aria-label="Site">
+        <a href="#sources">Sources &amp; method</a>
+        <a href="./how-codex-built-this.html">How Codex built this <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Doris Duke Foundation</p>
+        <h1 id="title">Who funds the work?</h1>
+        <p class="dek">Explore the programs Doris Duke Foundation supports, the funders it works alongside, and where their support overlaps.</p>
+      </div>
+      <dl class="metrics" aria-label="Network totals">
+        <div><dt>Programs</dt><dd id="program-total">—</dd></div>
+        <div><dt>Funders</dt><dd id="funder-total">—</dd></div>
+        <div><dt>Connections</dt><dd id="edge-total">—</dd></div>
+      </dl>
+    </section>
+
+    <section id="explore" class="workspace" aria-labelledby="explore-title">
+      <div class="work-head">
+        <div>
+          <h2 id="explore-title">Funding relationships</h2>
+          <p id="graph-help">Each line links a program to a funder. Choose either to trace its connections.</p>
+        </div>
+        <div class="toolbar">
+          <div class="search">
+            <label class="sr-only" for="search">Find a program or funder</label>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="search" type="search" disabled placeholder="Find a program or funder" autocomplete="off" aria-controls="search-results">
+            <div id="search-results" class="search-results" hidden></div>
+          </div>
+          <button type="button" class="quiet" id="reset" disabled>Reset view</button>
+        </div>
+      </div>
+      <div class="modebar">
+        <div class="modes" role="group" aria-label="Visualization mode">
+          <button type="button" id="explore-mode" disabled aria-pressed="true">Explore</button>
+          <button type="button" id="compare-mode" disabled aria-pressed="false">Compare programs</button>
+        </div>
+        <div class="filter">
+          <label for="category">Program area</label>
+          <select id="category" disabled><option value="">All areas</option></select>
+        </div>
+        <div class="compare-tools" id="compare-tools" hidden>
+          <label for="first-program">Program A</label>
+          <select id="first-program"></select>
+          <label for="second-program">Program B</label>
+          <select id="second-program"></select>
+        </div>
+      </div>
+      <p class="sr-only" id="feedback" role="status"></p>
+      <div id="load-error" class="notice" hidden>Couldn’t load the network. Refresh this page to try again.</div>
+      <div class="work-grid" id="work-grid" hidden>
+        <div class="chart-panel">
+          <div class="column-labels" aria-hidden="true">
+            <span>Programs <b id="chart-programs"></b></span>
+            <span>Funders <b id="chart-funders"></b></span>
+          </div>
+          <p id="keyboard-help" class="sr-only">Use the arrow keys to move between nodes and Enter to select a node. The network directory below lists every node.</p>
+          <div id="graph" role="group" aria-label="Funding network" aria-describedby="graph-help keyboard-help">
+            <canvas id="connections" aria-hidden="true"></canvas>
+            <div id="nodes"></div>
+          </div>
+          <div class="chart-key">
+            <span><i class="legend-line" aria-hidden="true"></i>One program–funder connection</span>
+            <span><i class="legend-dot" aria-hidden="true"></i>One funder</span>
+          </div>
+        </div>
+        <aside class="inspector" id="inspector" aria-label="Network details"></aside>
+      </div>
+    </section>
+
+    <details class="directory">
+      <summary>Browse all programs and funders</summary>
+      <div class="directory-grid" id="directory"></div>
+    </details>
+
+    <section class="method" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources &amp; method</h2>
+      <div>
+        <p>The roster comes from the published <a href="https://ddf-constellation.vercel.app/">DDF Funders Network</a> used in the assignment. Each line joins a program to a funder listed for it. A shared funder appears on both selected rosters. The network covers the reference snapshot of 13 DDF-supported programs.</p>
+        <p>Program and funder details show reported amounts with their original reporting basis. Program figures represent different measures, including pledges, grant rounds, and cumulative totals. Funder figures use assets under management or total assets. Missing figures are shown as unavailable, and all connections have equal weight. Node positions make the roster easier to read.</p>
+        <p><a href="./data.json">Download the data (JSON)</a> <span class="divider">·</span> <a href="./how-codex-built-this.html#verification">Read the verification notes</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>DDF Funding Network <span class="divider">·</span> Assignment 3</span><a href="./how-codex-built-this.html">AI statement <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

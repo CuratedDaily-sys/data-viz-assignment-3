@@ -1,0 +1,1079 @@
+{
+  "sourceUrl": "https://ddf-constellation.vercel.app/",
+  "programs": [
+    {
+      "id": "humanity-ai",
+      "name": "Humanity AI",
+      "shortName": "Humanity AI",
+      "group": "Arts",
+      "year": 2025,
+      "sourceUrl": "https://www.macfound.org/press/press-releases/humanity-ai-commits-500-million-to-build-a-people-centered-future-for-ai",
+      "amount": {
+        "millions": 500,
+        "basis": "Five-year coalition commitment."
+      }
+    },
+    {
+      "id": "artists-make-technology",
+      "name": "Artists Make Technology",
+      "shortName": "Artists Make Technology",
+      "group": "Arts",
+      "year": 2026,
+      "sourceUrl": "https://www.dorisduke.org/news/doris-duke-foundation-and-mozilla-foundation-announce-usd6-5m-commitment-to-ensure-performing-artists-are-at-the-center-of-technology-innovation",
+      "amount": {
+        "millions": 11,
+        "basis": "Three-year initiative goal. The launch announcement reported $6.5M committed."
+      },
+      "additionalSourceUrls": [
+        "https://www.mozillafoundation.org/en/what-we-do/artists-make-technology/"
+      ]
+    },
+    {
+      "id": "ddf-and-ford-technology-grants",
+      "name": "DDF and Ford technology grants",
+      "shortName": "DDF–Ford tech grants",
+      "group": "Arts",
+      "year": 2026,
+      "sourceUrl": "https://www.dorisduke.org/news/doris-duke-foundation-announces-new-grants-supporting-technology-infrastructure-in-the-performing-arts",
+      "amount": {
+        "millions": 4,
+        "basis": "Five-year commitment exceeding $4 million.",
+        "qualifier": "more than"
+      }
+    },
+    {
+      "id": "mosaic-network-and-fund",
+      "name": "Mosaic Network and Fund",
+      "shortName": "Mosaic Network",
+      "group": "Arts",
+      "year": 2020,
+      "sourceUrl": "https://thenytrust.org/collaborative-fund/mosaic-network-and-fund",
+      "amount": {
+        "millions": 4.5,
+        "basis": "First grant round in 2020."
+      },
+      "scopeNote": "This roster follows the assignment snapshot. The New York Community Trust also lists the Doris Duke Foundation for Islamic Art and credits MacKenzie Scott jointly with Dan Jewett."
+    },
+    {
+      "id": "artist-relief",
+      "name": "Artist Relief",
+      "shortName": "Artist Relief",
+      "group": "Arts",
+      "year": 2020,
+      "sourceUrl": "https://www.joanmitchellfoundation.org/uploads/pdf/Artist-Relief_Press-Release-20200408.pdf",
+      "amount": {
+        "millions": 10,
+        "basis": "Launch funding split between a $5M Mellon seed grant and $5M from 23 other foundations."
+      }
+    },
+    {
+      "id": "map-fund-regranting-ddf-mellon-since-2008",
+      "name": "MAP Fund regranting (DDF + Mellon, since 2008)",
+      "shortName": "MAP Fund regranting",
+      "group": "Arts",
+      "year": 2008,
+      "sourceUrl": "https://mapfund.org/about/history",
+      "amount": {
+        "millions": 28.6,
+        "basis": "Cumulative DDF and Mellon regranting, starting in 2008."
+      }
+    },
+    {
+      "id": "national-dance-project-reported-2025",
+      "name": "National Dance Project (reported 2025)",
+      "shortName": "National Dance Project",
+      "group": "Arts",
+      "year": 2025,
+      "sourceUrl": "https://www.nefa.org/grants/grant-programs/national-dance-project",
+      "amount": null,
+      "scopeNote": "The two funders shown are lead funders. NEFA also lists the Aliad Fund at the Boston Foundation for special initiatives."
+    },
+    {
+      "id": "tribal-nations-conservation-pledge",
+      "name": "Tribal Nations Conservation Pledge",
+      "shortName": "Tribal Conservation Pledge",
+      "group": "Environment",
+      "year": 2023,
+      "sourceUrl": "https://www.dorisduke.org/news/doris-duke-foundation-and-partners-announce-over-100-million-for-tribal-led-conservation",
+      "amount": {
+        "millions": 102.5,
+        "basis": "Five-year pledge from participating funders. DDF committed about $32M."
+      }
+    },
+    {
+      "id": "catalyst-fund",
+      "name": "Catalyst Fund",
+      "shortName": "Catalyst Fund",
+      "group": "Environment",
+      "year": 2019,
+      "sourceUrl": "https://landscapeconservation.org/wp-content/uploads/2017/12/Catalyst-Fund_2019-Grants-Descriptions_Final.pdf",
+      "amount": {
+        "millions": 2.5,
+        "basis": "Fund total reported with the 2019 grants."
+      }
+    },
+    {
+      "id": "opt-in-for-families",
+      "name": "OPT-In for Families",
+      "shortName": "OPT-In for Families",
+      "group": "Child Well-being",
+      "year": 2024,
+      "sourceUrl": "https://dorisduke.org/news/doris-duke-foundation-launches-new-opt-in-for-families-initiative-to-refocus-the-child-welfare-system-on-prevention",
+      "amount": {
+        "millions": 33,
+        "basis": "Total for the three-year initiative."
+      }
+    },
+    {
+      "id": "think-of-us-audacious-project",
+      "name": "Think of Us, Audacious Project",
+      "shortName": "Think of Us",
+      "group": "Child Well-being",
+      "year": 2023,
+      "sourceUrl": "https://www.insidephilanthropy.com/home/2024/5/22/seven-funders-working-to-improve-child-welfare-and-foster-care",
+      "amount": {
+        "millions": 47.5,
+        "basis": "The Audacious Project award reported for 2023."
+      }
+    },
+    {
+      "id": "collective-to-strengthen-pathways-for-health-research",
+      "name": "Collective to Strengthen Pathways for Health Research",
+      "shortName": "Health Research Pathways",
+      "group": "Medical Research",
+      "year": 2024,
+      "sourceUrl": "https://www.dorisduke.org/news--insights/articles/revisiting-research-pathways",
+      "amount": null,
+      "additionalSourceUrls": [
+        "https://www.dorisduke.org/grants/projects/a-new-blueprint-for-progress"
+      ],
+      "scopeNote": "The eight funders shown are named in DDF’s 2024 article. DDF’s project page also lists the Prebys Foundation and refers to additional partners."
+    },
+    {
+      "id": "covid-19-fund-to-retain-clinical-scientists",
+      "name": "COVID-19 Fund to Retain Clinical Scientists",
+      "shortName": "COVID-19 Clinician Fund",
+      "group": "Medical Research",
+      "year": 2021,
+      "sourceUrl": "https://www.dorisduke.org/resources/ms-magazine-reports-on-a-ddcf-led-funding-collaborative-promising-to-transform-how-biomedicine-views-caregiving",
+      "amount": {
+        "millions": 12.1,
+        "basis": "First grant round, covering 22 medical schools."
+      }
+    }
+  ],
+  "funders": [
+    {
+      "id": "7g",
+      "name": "7G",
+      "shortName": "7G",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "alaska-conservation-foundation",
+      "name": "Alaska Conservation Foundation",
+      "shortName": "Alaska Conservation",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://alaskaconservation.org"
+    },
+    {
+      "id": "altman-foundation",
+      "name": "Altman Foundation",
+      "shortName": "Altman",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": {
+        "billions": 0.29,
+        "basis": "2024 total assets"
+      },
+      "websiteUrl": "https://www.altmanfoundation.org"
+    },
+    {
+      "id": "amazon-literary",
+      "name": "Amazon Literary",
+      "shortName": "Amazon Literary",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.aboutamazon.com/our-communities/community-engagement/amazon-literary-partnership"
+    },
+    {
+      "id": "american-cancer-society",
+      "name": "American Cancer Society",
+      "shortName": "American Cancer Society",
+      "programIds": [
+        "collective-to-strengthen-pathways-for-health-research"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.cancer.org"
+    },
+    {
+      "id": "american-heart-association",
+      "name": "American Heart Association",
+      "shortName": "American Heart Assoc.",
+      "programIds": [
+        "collective-to-strengthen-pathways-for-health-research",
+        "covid-19-fund-to-retain-clinical-scientists"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.heart.org"
+    },
+    {
+      "id": "annie-e-casey-foundation",
+      "name": "Annie E. Casey Foundation",
+      "shortName": "Casey",
+      "programIds": [
+        "think-of-us-audacious-project"
+      ],
+      "endowment": {
+        "billions": 3.44,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.aecf.org"
+    },
+    {
+      "id": "arison-arts",
+      "name": "Arison Arts",
+      "shortName": "Arison Arts",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "audacious-project",
+      "name": "Audacious Project",
+      "shortName": "Audacious Project",
+      "programIds": [
+        "think-of-us-audacious-project"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.audaciousproject.org"
+    },
+    {
+      "id": "aviv-foundation",
+      "name": "Aviv Foundation",
+      "shortName": "Aviv",
+      "programIds": [
+        "opt-in-for-families",
+        "think-of-us-audacious-project"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://avivfoundation.org"
+    },
+    {
+      "id": "bloomberg-philanthropies",
+      "name": "Bloomberg Philanthropies",
+      "shortName": "Bloomberg",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.bloomberg.org"
+    },
+    {
+      "id": "booth-ferris-foundation",
+      "name": "Booth Ferris Foundation",
+      "shortName": "Booth Ferris",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.boothferris.org"
+    },
+    {
+      "id": "burroughs-wellcome-fund",
+      "name": "Burroughs Wellcome Fund",
+      "shortName": "Burroughs Wellcome",
+      "programIds": [
+        "collective-to-strengthen-pathways-for-health-research",
+        "covid-19-fund-to-retain-clinical-scientists"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.bwfund.org"
+    },
+    {
+      "id": "conrad-n-hilton-foundation",
+      "name": "Conrad N. Hilton Foundation",
+      "shortName": "Hilton",
+      "programIds": [
+        "think-of-us-audacious-project"
+      ],
+      "endowment": {
+        "billions": 7.1,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.hiltonfoundation.org"
+    },
+    {
+      "id": "dana-foundation",
+      "name": "Dana Foundation",
+      "shortName": "Dana Foundation",
+      "programIds": [
+        "collective-to-strengthen-pathways-for-health-research"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://dana.org"
+    },
+    {
+      "id": "david-and-lucile-packard-foundation",
+      "name": "David and Lucile Packard Foundation",
+      "shortName": "Packard",
+      "programIds": [
+        "humanity-ai",
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": {
+        "billions": 8.33,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.packard.org"
+    },
+    {
+      "id": "david-rockefeller-fund",
+      "name": "David Rockefeller Fund",
+      "shortName": "David Rockefeller Fund",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.davidrockefellerfund.org"
+    },
+    {
+      "id": "de-kooning-foundation",
+      "name": "de Kooning Foundation",
+      "shortName": "de Kooning Foundation",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.dekooning.org"
+    },
+    {
+      "id": "decolonizing-wealth-project",
+      "name": "Decolonizing Wealth Project",
+      "shortName": "Decolonizing Wealth",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://decolonizingwealth.com"
+    },
+    {
+      "id": "deutsche-bank-americas-foundation",
+      "name": "Deutsche Bank Americas Foundation",
+      "shortName": "Deutsche Bank Americas",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://country.db.com/usa/responsibility/grant-guidelines"
+    },
+    {
+      "id": "donaghue-foundation",
+      "name": "Donaghue Foundation",
+      "shortName": "Donaghue",
+      "programIds": [
+        "collective-to-strengthen-pathways-for-health-research"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://donaghue.org"
+    },
+    {
+      "id": "doris-duke-foundation",
+      "name": "Doris Duke Foundation",
+      "shortName": "DDF",
+      "programIds": [
+        "humanity-ai",
+        "artists-make-technology",
+        "ddf-and-ford-technology-grants",
+        "mosaic-network-and-fund",
+        "artist-relief",
+        "map-fund-regranting-ddf-mellon-since-2008",
+        "national-dance-project-reported-2025",
+        "tribal-nations-conservation-pledge",
+        "catalyst-fund",
+        "opt-in-for-families",
+        "think-of-us-audacious-project",
+        "collective-to-strengthen-pathways-for-health-research",
+        "covid-19-fund-to-retain-clinical-scientists"
+      ],
+      "endowment": {
+        "billions": 2.19,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.dorisduke.org"
+    },
+    {
+      "id": "emily-hall-tremaine",
+      "name": "Emily Hall Tremaine",
+      "shortName": "Emily Hall Tremaine",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.tremainefoundation.org"
+    },
+    {
+      "id": "ford-foundation",
+      "name": "Ford Foundation",
+      "shortName": "Ford",
+      "programIds": [
+        "humanity-ai",
+        "artists-make-technology",
+        "ddf-and-ford-technology-grants",
+        "mosaic-network-and-fund",
+        "artist-relief"
+      ],
+      "endowment": {
+        "billions": 15.8,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.fordfoundation.org"
+    },
+    {
+      "id": "frankenthaler",
+      "name": "Frankenthaler",
+      "shortName": "Frankenthaler",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": {
+        "billions": 0.17,
+        "basis": "2024 total assets"
+      },
+      "websiteUrl": "https://www.frankenthalerfoundation.org"
+    },
+    {
+      "id": "gottlieb-foundation",
+      "name": "Gottlieb Foundation",
+      "shortName": "Gottlieb Foundation",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.gottliebfoundation.org"
+    },
+    {
+      "id": "grantmakers-in-the-arts",
+      "name": "Grantmakers in the Arts",
+      "shortName": "Grantmakers in the Arts",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.giarts.org"
+    },
+    {
+      "id": "grousemont-foundation",
+      "name": "Grousemont Foundation",
+      "shortName": "Grousemont",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "harman-family-foundation",
+      "name": "Harman Family Foundation",
+      "shortName": "Harman Family",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "hostetler-wrigley",
+      "name": "Hostetler-Wrigley",
+      "shortName": "Hostetler-Wrigley",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "howard-gilman-foundation",
+      "name": "Howard Gilman Foundation",
+      "shortName": "Howard Gilman",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.howardgilman.org"
+    },
+    {
+      "id": "j-m-kaplan-fund",
+      "name": "J.M. Kaplan Fund",
+      "shortName": "J.M. Kaplan Fund",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.jmkfund.org"
+    },
+    {
+      "id": "jean-and-louis-dreyfus-foundation",
+      "name": "Jean and Louis Dreyfus Foundation",
+      "shortName": "Dreyfus Foundation",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "jerome-foundation",
+      "name": "Jerome Foundation",
+      "shortName": "Jerome",
+      "programIds": [
+        "mosaic-network-and-fund",
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.jeromefdn.org"
+    },
+    {
+      "id": "joan-mitchell",
+      "name": "Joan Mitchell",
+      "shortName": "Joan Mitchell",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.joanmitchellfoundation.org"
+    },
+    {
+      "id": "john-d-and-catherine-t-macarthur-foundation",
+      "name": "John D. and Catherine T. MacArthur Foundation",
+      "shortName": "MacArthur",
+      "programIds": [
+        "humanity-ai",
+        "artists-make-technology"
+      ],
+      "endowment": {
+        "billions": 8.68,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.macfound.org"
+    },
+    {
+      "id": "john-templeton-foundation",
+      "name": "John Templeton Foundation",
+      "shortName": "Templeton",
+      "programIds": [
+        "covid-19-fund-to-retain-clinical-scientists"
+      ],
+      "endowment": {
+        "billions": 3.4,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.templeton.org"
+    },
+    {
+      "id": "joseph-joan-cullman-foundation-for-the-arts",
+      "name": "Joseph & Joan Cullman Foundation for the Arts",
+      "shortName": "Cullman Foundation",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "kapor-foundation",
+      "name": "Kapor Foundation",
+      "shortName": "Kapor",
+      "programIds": [
+        "humanity-ai"
+      ],
+      "endowment": {
+        "billions": 0.12,
+        "basis": "Total assets (year unspecified)"
+      },
+      "websiteUrl": "https://www.kaporcenter.org/kapor-foundation/"
+    },
+    {
+      "id": "knight",
+      "name": "Knight",
+      "shortName": "Knight",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://knightfoundation.org"
+    },
+    {
+      "id": "kraus-family",
+      "name": "Kraus Family",
+      "shortName": "Kraus Family",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "lambent-foundation",
+      "name": "Lambent Foundation",
+      "shortName": "Lambent",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.lambentfoundation.org"
+    },
+    {
+      "id": "laurie-m-tisch-illumination-fund",
+      "name": "Laurie M. Tisch Illumination Fund",
+      "shortName": "Laurie M. Tisch Fund",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://thelmtif.org"
+    },
+    {
+      "id": "lily-auchincloss-foundation",
+      "name": "Lily Auchincloss Foundation",
+      "shortName": "Lily Auchincloss",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "lumina-foundation",
+      "name": "Lumina Foundation",
+      "shortName": "Lumina",
+      "programIds": [
+        "humanity-ai"
+      ],
+      "endowment": {
+        "billions": 1.45,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.luminafoundation.org"
+    },
+    {
+      "id": "mackenzie-scott",
+      "name": "MacKenzie Scott",
+      "shortName": "MacKenzie Scott",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://yieldgiving.com"
+    },
+    {
+      "id": "mellon-foundation",
+      "name": "Mellon Foundation",
+      "shortName": "Mellon",
+      "programIds": [
+        "humanity-ai",
+        "mosaic-network-and-fund",
+        "artist-relief",
+        "map-fund-regranting-ddf-mellon-since-2008",
+        "national-dance-project-reported-2025"
+      ],
+      "endowment": {
+        "billions": 8.11,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.mellon.org"
+    },
+    {
+      "id": "mertz-gilmore-foundation",
+      "name": "Mertz Gilmore Foundation",
+      "shortName": "Mertz Gilmore",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.mertzgilmore.org"
+    },
+    {
+      "id": "metabolic-studio",
+      "name": "Metabolic Studio",
+      "shortName": "Metabolic Studio",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.metabolicstudio.org"
+    },
+    {
+      "id": "mike-kelley-foundation",
+      "name": "Mike Kelley Foundation",
+      "shortName": "Mike Kelley Foundation",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.mikekelleyfoundation.org"
+    },
+    {
+      "id": "miranda-family-fund",
+      "name": "Miranda Family Fund",
+      "shortName": "Miranda Family Fund",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "moore",
+      "name": "Moore",
+      "shortName": "Moore",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": {
+        "billions": 8.77,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.moore.org"
+    },
+    {
+      "id": "mozilla-foundation",
+      "name": "Mozilla Foundation",
+      "shortName": "Mozilla",
+      "programIds": [
+        "humanity-ai",
+        "artists-make-technology"
+      ],
+      "endowment": {
+        "billions": 0.12,
+        "basis": "2024 total assets"
+      },
+      "websiteUrl": "https://foundation.mozilla.org"
+    },
+    {
+      "id": "nathan-cummings-foundation",
+      "name": "Nathan Cummings Foundation",
+      "shortName": "Nathan Cummings",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": {
+        "billions": 0.48,
+        "basis": "2024 total assets"
+      },
+      "websiteUrl": "https://nathancummings.org"
+    },
+    {
+      "id": "neiman-foundation",
+      "name": "Neiman Foundation",
+      "shortName": "Neiman Foundation",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://leroyneimanfoundation.org"
+    },
+    {
+      "id": "omidyar-network",
+      "name": "Omidyar Network",
+      "shortName": "Omidyar",
+      "programIds": [
+        "humanity-ai",
+        "artists-make-technology"
+      ],
+      "endowment": {
+        "billions": 0.39,
+        "basis": "2023 total assets"
+      },
+      "websiteUrl": "https://omidyar.com"
+    },
+    {
+      "id": "pierre-and-tana-matisse-foundation",
+      "name": "Pierre and Tana Matisse Foundation",
+      "shortName": "Matisse Foundation",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://matissefoundation.org"
+    },
+    {
+      "id": "pritzker-pucker",
+      "name": "Pritzker Pucker",
+      "shortName": "Pritzker Pucker",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://pritzkerpuckerfoundation.org"
+    },
+    {
+      "id": "rauschenberg-foundation",
+      "name": "Rauschenberg Foundation",
+      "shortName": "Rauschenberg Foundation",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.rauschenbergfoundation.org"
+    },
+    {
+      "id": "re-wild",
+      "name": "Re:wild",
+      "shortName": "Re:wild",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.rewild.org"
+    },
+    {
+      "id": "resources-legacy-fund",
+      "name": "Resources Legacy Fund",
+      "shortName": "Resources Legacy Fund",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://resourceslegacyfund.org"
+    },
+    {
+      "id": "rita-allen-foundation",
+      "name": "Rita Allen Foundation",
+      "shortName": "Rita Allen",
+      "programIds": [
+        "covid-19-fund-to-retain-clinical-scientists"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.ritaallenfoundation.org"
+    },
+    {
+      "id": "robertson-foundation",
+      "name": "Robertson Foundation",
+      "shortName": "Robertson",
+      "programIds": [
+        "collective-to-strengthen-pathways-for-health-research"
+      ],
+      "endowment": {
+        "billions": 0.28,
+        "basis": "Total assets (year unspecified)"
+      },
+      "websiteUrl": "https://www.robertsonfoundation.org"
+    },
+    {
+      "id": "rockefeller-brothers-fund",
+      "name": "Rockefeller Brothers Fund",
+      "shortName": "Rockefeller Brothers",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": {
+        "billions": 1.41,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://www.rbf.org"
+    },
+    {
+      "id": "salomon-family",
+      "name": "Salomon Family",
+      "shortName": "Salomon Family",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "siegel-family-endowment",
+      "name": "Siegel Family Endowment",
+      "shortName": "Siegel Endowment",
+      "programIds": [
+        "humanity-ai"
+      ],
+      "endowment": {
+        "billions": 0.57,
+        "basis": "2024 total assets"
+      },
+      "websiteUrl": "https://siegelendowment.org"
+    },
+    {
+      "id": "stavros-niarchos-foundation",
+      "name": "Stavros Niarchos Foundation",
+      "shortName": "Stavros Niarchos",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.snf.org"
+    },
+    {
+      "id": "surdna-foundation",
+      "name": "Surdna Foundation",
+      "shortName": "Surdna",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": {
+        "billions": 1.2,
+        "basis": "2023 total assets"
+      },
+      "websiteUrl": "https://surdna.org"
+    },
+    {
+      "id": "susan-g-komen",
+      "name": "Susan G. Komen",
+      "shortName": "Susan G. Komen",
+      "programIds": [
+        "collective-to-strengthen-pathways-for-health-research"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.komen.org"
+    },
+    {
+      "id": "teiger-foundation",
+      "name": "Teiger Foundation",
+      "shortName": "Teiger Foundation",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.teigerfoundation.org"
+    },
+    {
+      "id": "the-christensen-fund",
+      "name": "The Christensen Fund",
+      "shortName": "Christensen Fund",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.christensenfund.org"
+    },
+    {
+      "id": "the-duke-endowment",
+      "name": "The Duke Endowment",
+      "shortName": "Duke Endowment",
+      "programIds": [
+        "opt-in-for-families"
+      ],
+      "endowment": {
+        "billions": 5.02,
+        "basis": "2024 total assets (annual report)"
+      },
+      "websiteUrl": "https://www.dukeendowment.org"
+    },
+    {
+      "id": "the-new-york-community-trust",
+      "name": "The New York Community Trust",
+      "shortName": "NY Community Trust",
+      "programIds": [
+        "mosaic-network-and-fund"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.nycommunitytrust.org"
+    },
+    {
+      "id": "walder-foundation",
+      "name": "Walder Foundation",
+      "shortName": "Walder",
+      "programIds": [
+        "covid-19-fund-to-retain-clinical-scientists"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.walderfoundation.org"
+    },
+    {
+      "id": "wallace-foundation",
+      "name": "Wallace Foundation",
+      "shortName": "Wallace Foundation",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.wallacefoundation.org"
+    },
+    {
+      "id": "walton-family",
+      "name": "Walton Family",
+      "shortName": "Walton Family",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.waltonfamilyfoundation.org"
+    },
+    {
+      "id": "warhol-foundation",
+      "name": "Warhol Foundation",
+      "shortName": "Warhol Foundation",
+      "programIds": [
+        "artist-relief"
+      ],
+      "endowment": {
+        "billions": 0.36,
+        "basis": "2023 total assets"
+      },
+      "websiteUrl": "https://warholfoundation.org"
+    },
+    {
+      "id": "water-foundation",
+      "name": "Water Foundation",
+      "shortName": "Water Foundation",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://waterfdn.org"
+    },
+    {
+      "id": "wilburforce",
+      "name": "Wilburforce",
+      "shortName": "Wilburforce",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": null,
+      "websiteUrl": "https://www.wilburforce.org"
+    },
+    {
+      "id": "william-and-flora-hewlett-foundation",
+      "name": "William and Flora Hewlett Foundation",
+      "shortName": "Hewlett",
+      "programIds": [
+        "artists-make-technology",
+        "tribal-nations-conservation-pledge",
+        "catalyst-fund"
+      ],
+      "endowment": {
+        "billions": 13.34,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://hewlett.org"
+    },
+    {
+      "id": "wyss",
+      "name": "Wyss",
+      "shortName": "Wyss",
+      "programIds": [
+        "tribal-nations-conservation-pledge"
+      ],
+      "endowment": {
+        "billions": 2.45,
+        "basis": "Fiscal year 2023 assets under management"
+      },
+      "websiteUrl": "https://wyssfoundation.org"
+    }
+  ]
+}
