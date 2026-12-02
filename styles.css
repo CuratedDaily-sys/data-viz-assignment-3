@@ -213,6 +213,7 @@ h1 { font-size: clamp(3rem, 6vw, 5.4rem); line-height: .99; letter-spacing: -.06
 .force-node { position: absolute; display: grid; place-items: center; top: 0; left: 0; width: max(25px, var(--funder-diameter)); height: max(25px, var(--funder-diameter)); padding: 0; border: 0; border-radius: 50%; background: transparent; pointer-events: auto; cursor: grab; user-select: none; }
 .force-dot { display: block; width: var(--funder-diameter); height: var(--funder-diameter); border: 1.5px solid var(--funder-rim); border-radius: 50%; background: var(--funder-fill); box-shadow: 0 0 0 1.5px #fafff7; }
 .force-node[data-unknown] .force-dot { background: radial-gradient(circle at center, #f7fbf4 52%, transparent 57%), var(--funder-fill); }
+.force-node[data-hub] { z-index: 2; }
 .force-node[data-hub] .force-dot { box-shadow: 0 0 0 2px #fffefa, 0 0 0 3.5px #153e36; }
 .force-label { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); display: none; color: #163e32; pointer-events: none; background: #f9fcf7ee; border-radius: 3px; font-size: .69rem; font-weight: 750; line-height: 1.27; padding: 1px 3px; max-width: 128px; width: max-content; white-space: normal; }
 .force-node[data-label]:not(.force-dim) .force-label, .force-node.force-labeled .force-label, .force-node:focus-visible .force-label { display: block; }
