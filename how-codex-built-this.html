@@ -33,6 +33,11 @@
         <p>Each line represents a roster entry. Reported amounts stay in the detail panel with their reporting basis. The comparison view marks shared funders with diamonds and lists their names alongside the two programs.</p>
       </div>
       <div class="prompt-card">
+        <h3>Give the network room to move</h3>
+        <blockquote>“Make that a little smoother and make sure you get all the details of the example.”</blockquote>
+        <p>I asked Codex to revisit the example after seeing the first version. Its agents compared the reference layout, filters, and detail cards with the published site. Codex added a force-directed view for the 797 co-funder ties, kept the program map and comparison, and made the network respond to dragging, zoom, and year playback.</p>
+      </div>
+      <div class="prompt-card">
         <h3>Give a first-time reader real tasks</h3>
         <blockquote>“Test […] compare Humanity AI ↔ Artists Make Technology expected 5 shared and Ford expected 5 programs, filter &amp; reset, keyboard focus, and any layout clarity or defects.”</blockquote>
         <p>The independent testing agent used this checklist to evaluate whether readers could find a funder, follow its programs, and get back to the full network. Search, a browsable directory, and named detail lists give the same information as the graph. The accessibility scan flagged program buttons whose accessible names omitted the visible abbreviations. Codex revised those names to start with the text readers see.</p>
@@ -42,9 +47,9 @@
     <section aria-labelledby="verification">
       <h2 id="verification">How accuracy and usability were checked</h2>
       <ul>
-        <li><strong>Data.</strong> Codex rebuilt the roster from the reference and checked that it contains 13 programs, 81 funders including Doris Duke Foundation, and 111 memberships. It separately counted 797 unique co-funder pairs and confirmed that Ford and Mellon share three programs. <a href="./DATA.md">Data and verification notes</a></li>
+        <li><strong>Data.</strong> Codex rebuilt the roster from the reference and checked that it contains 13 programs, 81 funders including Doris Duke Foundation, and 111 memberships. It separately counted 797 unique co-funder pairs and confirmed that Ford and Mellon share three programs. The network shows the amounts and sources behind each tie, with unavailable figures marked in the details. <a href="./DATA.md">Data and verification notes</a></li>
         <li><strong>Primary sources.</strong> The research agent checked selected rosters and program amounts against their publishers. For example, MacArthur lists all ten Humanity AI members, and Mozilla’s project page confirms all six organizations in Artists Make Technology. The Pathways roster shows why the snapshot date matters. DDF’s broader project page adds Prebys to the eight names in the reference’s 2024 article. Organization asset figures were carried over with their reporting basis. <a href="https://www.macfound.org/press/press-releases/humanity-ai-commits-500-million-to-build-a-people-centered-future-for-ai">Humanity AI</a> · <a href="https://www.mozillafoundation.org/en/what-we-do/artists-make-technology/">Artists Make Technology</a> · <a href="https://www.dorisduke.org/grants/projects/a-new-blueprint-for-progress">Pathways project page</a></li>
-        <li><strong>Browser checks.</strong> A separate Codex agent used desktop Chromium and a 390px iPhone-sized touch viewport to check search, navigation, filtering, reset, and comparison. The agent found five programs for Ford and the expected five shared funders between Humanity AI and Artists Make Technology. It also checked keyboard focus and ran axe-core. Verification was an automated browser walkthrough.</li>
+        <li><strong>Browser checks.</strong> A separate Codex agent used desktop Chromium and a 390px iPhone-sized touch viewport to check search, navigation, filtering, reset, and comparison. The agent found five programs for Ford and the expected five shared funders between Humanity AI and Artists Make Technology. On the updated view, the agent tested drag, pan, pinch, zoom, playback, and reduced motion. It verified that Medical Research filters to 11 funders and 40 ties, and that the Ford–Mellon tie opens the three expected shared programs. The agent also checked keyboard focus and ran axe-core. Verification was an automated browser walkthrough.</li>
       </ul>
     </section>
   </main>

@@ -29,7 +29,7 @@
       <dl class="metrics" aria-label="Network totals">
         <div><dt>Programs</dt><dd id="program-total">—</dd></div>
         <div><dt>Funders</dt><dd id="funder-total">—</dd></div>
-        <div><dt>Connections</dt><dd id="edge-total">—</dd></div>
+        <div><dt>Co-funder ties</dt><dd id="edge-total">—</dd></div>
       </dl>
     </section>
 
@@ -37,7 +37,7 @@
       <div class="work-head">
         <div>
           <h2 id="explore-title">Funding relationships</h2>
-          <p id="graph-help">Each line links a program to a funder. Choose either to trace its connections.</p>
+          <p id="graph-help">Each line connects two funders that share a program. Choose a funder or line for details.</p>
         </div>
         <div class="toolbar">
           <div class="search">
@@ -51,10 +51,11 @@
       </div>
       <div class="modebar">
         <div class="modes" role="group" aria-label="Visualization mode">
-          <button type="button" id="explore-mode" disabled aria-pressed="true">Explore</button>
+          <button type="button" id="network-mode" disabled aria-pressed="true">Funder network</button>
+          <button type="button" id="explore-mode" disabled aria-pressed="false">Program map</button>
           <button type="button" id="compare-mode" disabled aria-pressed="false">Compare programs</button>
         </div>
-        <div class="filter">
+        <div class="filter" hidden>
           <label for="category">Program area</label>
           <select id="category" disabled><option value="">All areas</option></select>
         </div>
@@ -65,10 +66,38 @@
           <select id="second-program"></select>
         </div>
       </div>
+      <div id="network-control-panel" hidden></div>
       <p class="sr-only" id="feedback" role="status"></p>
       <div id="load-error" class="notice" hidden>Couldn’t load the network. Refresh this page to try again.</div>
       <div class="work-grid" id="work-grid" hidden>
-        <div class="chart-panel">
+        <div class="chart-panel force-panel" id="force-panel">
+          <div class="force-heading">
+            <div>
+              <h3>Co-funder network</h3>
+              <p id="network-counts"></p>
+            </div>
+            <div class="network-zoom" role="group" aria-label="Network zoom">
+              <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+              <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+              <button type="button" data-zoom="fit" aria-label="Fit full network">Fit</button>
+            </div>
+          </div>
+          <p class="sr-only" id="force-keyboard">Use arrows to move between funders and Enter to open their details. The directory below gives a list alternative.</p>
+          <div id="force-graph" role="group" aria-label="Interactive co-funder graph" aria-describedby="graph-help force-keyboard">
+            <canvas aria-hidden="true"></canvas>
+            <div class="force-nodes"></div>
+            <div class="force-tip" aria-hidden="true" hidden></div>
+            <p id="network-empty" class="network-empty" hidden>No programs match these filters.</p>
+          </div>
+          <div class="force-key">
+            <span><i class="legend-dot" aria-hidden="true"></i>Node size shows reported assets</span>
+            <span><i class="legend-missing" aria-hidden="true"></i>Open circle means assets unavailable</span>
+            <span><i class="legend-dash" aria-hidden="true"></i>Dashed tie means all program amounts unavailable</span>
+            <span><i class="legend-thick" aria-hidden="true"></i>Thicker DDF ties show larger reported program amounts</span>
+          </div>
+          <p class="force-how">Drag a funder to move it. Zoom with the controls, pinch, or Shift + scroll. Drag the background to pan when zoomed in.</p>
+        </div>
+        <div class="chart-panel" id="program-panel" hidden>
           <div class="column-labels" aria-hidden="true">
             <span>Programs <b id="chart-programs"></b></span>
             <span>Funders <b id="chart-funders"></b></span>
@@ -95,8 +124,8 @@
     <section class="method" id="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">Sources &amp; method</h2>
       <div>
-        <p>The roster comes from the published <a href="https://ddf-constellation.vercel.app/">DDF Funders Network</a> used in the assignment. Each line joins a program to a funder listed for it. A shared funder appears on both selected rosters. The network covers the reference snapshot of 13 DDF-supported programs.</p>
-        <p>Program and funder details show reported amounts with their original reporting basis. Program figures represent different measures, including pledges, grant rounds, and cumulative totals. Funder figures use assets under management or total assets. Missing figures are shown as unavailable, and all connections have equal weight. Node positions make the roster easier to read.</p>
+        <p>The roster comes from the published <a href="https://ddf-constellation.vercel.app/">DDF Funders Network</a> used in the assignment. In the funder network, a line joins two organizations listed on at least one program roster. The program map shows the individual roster entries, and the comparison counts the funders on both selected rosters. The site covers the reference snapshot of 13 DDF-supported programs.</p>
+        <p>Program and funder details show reported amounts with their original reporting basis. Program figures represent different measures, including pledges, grant rounds, and cumulative totals. Funder figures use assets under management or total assets. Missing figures are shown as unavailable. Thicker ties from DDF reflect the sum of available reported program amounts, which mix reporting bases. The pair details identify which figures contribute to that sum. Funder positions help show network structure, and a split node marks multiple program areas.</p>
         <p><a href="./data.json">Download the data (JSON)</a> <span class="divider">·</span> <a href="./how-codex-built-this.html#verification">Read the verification notes</a></p>
       </div>
     </section>

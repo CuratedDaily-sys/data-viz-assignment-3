@@ -1,3 +1,6 @@
+import { createFunderView } from './network.js';
+import { makeNetworkControls } from './network-controls.js';
+
 const $ = id => document.getElementById(id);
 const graph = $('graph');
 const canvas = $('connections');
@@ -16,7 +19,12 @@ const groups = {
   'Medical Research': '#6f548e',
 };
 const colors = { primary: '#15634e', second: '#a04b25', shared: '#634599' };
-const state = { mode: 'explore', selected: null, keyboardNode: '', hover: '' };
+const state = { mode: 'network', selected: null, keyboardNode: '', hover: '', pair: null };
+const networkHistory = [];
+let networkControls;
+let networkProjection;
+let networkView;
+let syncFromDetail = false;
 const points = new Map();
 const buttons = new Map();
 const toCurrency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 3 });
@@ -327,13 +335,60 @@ function showFunder(funder) {
     inspector.append(el('p', 'Asset figure unavailable in the reference.', 'detail-copy'));
   }
   if (funder.websiteUrl) inspector.append(link('Funder website ↗', funder.websiteUrl));
-  list(plural(funder.programIds.length, 'program'), funder.programIds.map(id => byId.get(id)), record => record.group);
-  const connections = [...adjacent.get(funder.id)].sort(([a, aCount], [b, bCount]) => bCount - aCount || byId.get(a).name.localeCompare(byId.get(b).name));
+  const networking = state.mode === 'network';
+  const visibleFund = networking ? networkProjection.nodes.find(node => node.id === funder.id) : null;
+  const programIds = visibleFund?.programIds || funder.programIds;
+  if (programIds.length < funder.programIds.length) {
+    inspector.append(el('p', programIds.length + ' of ' + plural(funder.programIds.length, 'program') + ' in the current filters.', 'detail-copy'));
+  }
+  list(plural(programIds.length, 'program'), programIds.map(id => byId.get(id)), record => record.group + ' · ' + record.year);
+  const ties = networking ? networkProjection.edges.filter(edge => edge.source === funder.id || edge.target === funder.id) : [];
+  const connections = networking
+    ? ties.map(edge => [edge.source === funder.id ? edge.target : edge.source, edge.count, edge])
+    : [...adjacent.get(funder.id)];
+  connections.sort(([a, aCount], [b, bCount]) => bCount - aCount || byId.get(a).name.localeCompare(byId.get(b).name));
   const disclosure = el('details', null, 'compare-list');
   disclosure.append(el('summary', plural(connections.length, 'co-funder')));
-  disclosure.append(el('p', 'Co-funders appear with this funder on at least one program roster.', 'detail-copy'));
-  for (const [id, count] of connections) disclosure.append(pick(byId.get(id), plural(count, 'shared program')));
+  disclosure.append(el('p', networking
+    ? 'Choose a co-funder to see the programs they share.'
+    : 'Co-funders appear with this funder on at least one program roster.', 'detail-copy'));
+  for (const [id, count, edge] of connections) {
+    const label = plural(count, 'shared program');
+    const row = edge ? pick(byId.get(id), label, () => selectPair(edge, true)) : pick(byId.get(id), label);
+    disclosure.append(row);
+  }
   inspector.append(disclosure);
+}
+
+function showPair(edge) {
+  const left = byId.get(edge.source);
+  const right = byId.get(edge.target);
+  const sharedPrograms = edge.programIds.map(id => byId.get(id));
+  addHeading('Co-funder tie · ' + plural(edge.count, 'shared program'), left.shortName + ' and ' + right.shortName);
+  inspector.append(el('p', 'These funders appear together on the program rosters below.', 'detail-copy'));
+  inspector.append(pick(left, 'Funder'), pick(right, 'Funder'));
+  inspector.append(el('h4', 'Reported amounts across shared programs'));
+  if (edge.total == null) {
+    inspector.append(el('p', 'Program amounts are unavailable for this tie.', 'detail-copy'));
+  } else {
+    const lowerBound = sharedPrograms.some(program => program.amount?.qualifier === 'more than');
+    inspector.append(amount(edge.total, 'M', 'Sum of available figures with mixed reporting bases.', lowerBound ? 'more than' : ''));
+    if (edge.unknownPrograms) {
+      inspector.append(el('p', 'Amount unavailable for ' + plural(edge.unknownPrograms, 'shared program') + '.', 'detail-copy'));
+    }
+  }
+  for (const program of sharedPrograms) {
+    const item = el('div', null, 'edge-prog');
+    item.append(pick(program, String(program.year)), el('p', program.group, 'detail-copy'));
+    if (program.amount) {
+      const { millions, basis, qualifier } = program.amount;
+      item.append(amount(millions, 'M', basis, qualifier));
+    } else {
+      item.append(el('p', 'Program amount unavailable in the reference.', 'detail-copy'));
+    }
+    if (program.sourceUrl) item.append(link('Program source ↗', program.sourceUrl));
+    inspector.append(item);
+  }
 }
 
 function showComparison() {
@@ -369,13 +424,24 @@ summary.addEventListener('click', event => {
 });
 $('work-grid').before(summary);
 
-function render() {
+function render(shouldFit = false) {
+  const networking = state.mode === 'network';
   const comparing = state.mode === 'compare';
   const { visiblePrograms, visibleFunders, active } = scope();
-  $('explore-mode').setAttribute('aria-pressed', String(!comparing));
+  $('network-mode').setAttribute('aria-pressed', String(networking));
+  $('explore-mode').setAttribute('aria-pressed', String(state.mode === 'explore'));
   $('compare-mode').setAttribute('aria-pressed', String(comparing));
   $('compare-tools').hidden = !comparing;
-  category.parentElement.hidden = comparing;
+  category.parentElement.hidden = comparing || networking;
+  $('network-control-panel').hidden = !networking;
+  $('force-panel').hidden = !networking;
+  $('program-panel').hidden = networking;
+  inspector.classList.toggle('force-inspector', networking);
+  networkView.setVisible(networking);
+  if (networking) {
+    renderNetwork(shouldFit === true);
+    return;
+  }
   $('graph-help').textContent = comparing
     ? 'Choose two programs to see which funders they share.'
     : 'Each line links a program to a funder. Choose either to trace its connections.';
@@ -406,7 +472,145 @@ function render() {
       ? selected.name + ' selected. ' + (selected.type === 'program' ? plural(members.get(selected.id).size, 'funder') : plural(selected.programIds.length, 'program')) + '.'
       : plural(visiblePrograms.size, 'program') + ' and ' + plural(visibleFunders.size, 'funder') + ' shown.';
   for (const opt of second.options) opt.disabled = opt.value === first.value;
-  paint();
+  if (points.size) paint();
+}
+
+
+function currentPair(edge) {
+  if (!edge) return null;
+  const key = networkView.pairKey(edge.source, edge.target);
+  return networkProjection.edges.find(candidate => networkView.pairKey(candidate.source, candidate.target) === key) || null;
+}
+
+function validateNetworkSelection() {
+  const record = byId.get(state.selected);
+  if (record?.type === 'funder' && !networkProjection.nodes.some(node => node.id === record.id)) state.selected = null;
+  if (record?.type === 'program' && networkProjection.programId !== record.id) state.selected = null;
+  state.pair = currentPair(state.pair);
+}
+
+function handleNetworkChange(next) {
+  const previous = networkProjection;
+  networkProjection = next;
+  if (syncFromDetail || state.mode !== 'network') return;
+  const pickChanged = previous?.programId !== next.programId;
+  if (pickChanged && next.programId) {
+    rememberNetworkDetail();
+    state.selected = next.programId;
+    state.pair = null;
+  }
+  validateNetworkSelection();
+  if (!state.selected && !state.pair && !next.programId) networkView.resetCamera();
+  render(pickChanged && !!next.programId);
+}
+
+function rememberNetworkDetail() {
+  if (!state.selected && !state.pair) return;
+  networkHistory.push({ selected: state.selected, pair: state.pair });
+  if (networkHistory.length > 20) networkHistory.shift();
+}
+
+function syncNetworkProgram(id) {
+  syncFromDetail = true;
+  try {
+    networkControls.setProgram(id);
+  } finally {
+    syncFromDetail = false;
+  }
+}
+
+function clearNetworkSelection() {
+  if (!state.selected && !state.pair && !networkProjection.programId) return;
+  state.selected = null;
+  state.pair = null;
+  networkHistory.length = 0;
+  syncNetworkProgram(null);
+  render();
+}
+
+function backNetworkSelection() {
+  const previous = networkHistory.pop();
+  if (!previous) return;
+  state.selected = previous.selected;
+  state.pair = previous.pair;
+  const record = byId.get(state.selected);
+  syncNetworkProgram(record?.type === 'program' ? record.id : null);
+  validateNetworkSelection();
+  render(true);
+  $('details-title').focus();
+}
+
+function selectPair(edge, focusDetails = false) {
+  const pair = currentPair(edge);
+  if (!pair) return;
+  if (state.pair !== pair) rememberNetworkDetail();
+  state.selected = null;
+  state.pair = pair;
+  syncNetworkProgram(null);
+  state.pair = currentPair(pair);
+  render(true);
+  if (focusDetails) $('details-title').focus();
+}
+
+function renderNetwork(shouldFit) {
+  const chosen = byId.get(state.selected);
+  const { programs, edges, funderCount, programId, playing, throughYear } = networkProjection;
+  const counts = [plural(programs.length, 'program'), plural(funderCount, 'funder'), plural(edges.length, 'tie')].join(' · ');
+  $('network-counts').textContent = counts + (playing ? ' · Through ' + throughYear : '');
+  $('network-empty').hidden = programs.length !== 0;
+  $('graph-help').textContent = 'Each line connects two funders that share a program. Choose a funder or line for details.';
+  networkView.setView(networkProjection, {
+    program: programId,
+    funder: chosen?.type === 'funder' ? chosen.id : null,
+    edge: state.pair,
+  }, shouldFit);
+
+  inspector.replaceChildren();
+  inspector.scrollTop = 0;
+  const hasDetails = !!chosen || !!state.pair;
+  if (hasDetails) {
+    const navigation = el('div', null, 'detail-nav');
+    if (networkHistory.length) {
+      const back = el('button', '← Back');
+      back.type = 'button';
+      back.addEventListener('click', backNetworkSelection);
+      navigation.append(back);
+    }
+    const clear = el('button', 'Clear selection');
+    clear.type = 'button';
+    clear.addEventListener('click', () => {
+      clearNetworkSelection();
+      $('details-title').focus();
+    });
+    navigation.append(clear);
+    inspector.append(navigation);
+  }
+  if (state.pair) showPair(state.pair);
+  else if (chosen?.type === 'funder') showFunder(chosen);
+  else if (chosen) showProgram(chosen);
+  else {
+    addHeading('Network overview', 'Follow the funding ties');
+    inspector.append(el('p', 'Select a dot to see a funder’s programs, or select a line to see which programs two funders share.', 'empty-copy'));
+    if (funderCount) {
+      const features = networkProjection.nodes
+        .filter(node => node.id !== ddfId)
+        .sort((a, b) => b.programIds.length - a.programIds.length || byId.get(a.id).name.localeCompare(byId.get(b.id).name))
+        .slice(0, 3);
+      list('Funders to explore', features.map(node => byId.get(node.id)), record => {
+        const node = features.find(node => node.id === record.id);
+        return plural(node.programIds.length, 'program');
+      });
+      const hub = networkProjection.nodes.find(node => node.id === ddfId);
+      if (hub) inspector.append(pick(byId.get(ddfId), plural(hub.programIds.length, 'program')));
+    } else {
+      inspector.append(el('p', 'Turn on a program area or expand the year range to restore the network.', 'detail-copy'));
+    }
+  }
+  summary.hidden = !hasDetails;
+  if (hasDetails) summary.textContent = 'View details · ' + (chosen?.shortName || plural(state.pair.count, 'shared program')) + ' ↓';
+  $('feedback').textContent = state.pair
+    ? byId.get(state.pair.source).shortName + ' and ' + byId.get(state.pair.target).shortName + '. ' + plural(state.pair.count, 'shared program') + '.'
+    : chosen ? chosen.name + ' selected. ' + counts + '.' : counts + '.';
 }
 
 function dismissSearch() {
@@ -414,6 +618,28 @@ function dismissSearch() {
 }
 
 function select(record, focusDetails = false) {
+  if (state.mode === 'network') {
+    if (state.selected !== record.id) rememberNetworkDetail();
+    state.selected = record.id;
+    state.pair = null;
+    if (record.type === 'program') {
+      syncNetworkProgram(record.id);
+    } else if (networkProjection.nodes.some(node => node.id === record.id)) {
+      syncNetworkProgram(null);
+    } else {
+      syncFromDetail = true;
+      try {
+        networkControls.reset();
+      } finally {
+        syncFromDetail = false;
+      }
+    }
+    search.value = '';
+    dismissSearch();
+    render(true);
+    if (focusDetails) $('details-title').focus();
+    return;
+  }
   state.mode = 'explore';
   state.selected = record.id;
   state.keyboardNode = record.id;
@@ -426,6 +652,7 @@ function select(record, focusDetails = false) {
 
 function enterCompare() {
   state.mode = 'compare';
+  networkControls.pause();
   if (first.value === second.value) second.value = programs.find(program => program.id !== first.value).id;
   render();
 }
@@ -493,8 +720,21 @@ document.addEventListener('pointerdown', event => {
   if (!event.target.closest('.search')) dismissSearch();
 });
 
+$('network-mode').addEventListener('click', () => {
+  if (state.mode === 'network') return;
+  state.mode = 'network';
+  state.pair = null;
+  networkHistory.length = 0;
+  const record = byId.get(state.selected);
+  if (record) select(record);
+  else {
+    syncNetworkProgram(null);
+    render();
+  }
+});
 $('explore-mode').addEventListener('click', () => {
   state.mode = 'explore';
+  networkControls.pause();
   render();
 });
 $('compare-mode').addEventListener('click', () => {
@@ -502,15 +742,18 @@ $('compare-mode').addEventListener('click', () => {
   enterCompare();
 });
 $('reset').addEventListener('click', () => {
-  state.mode = 'explore';
+  state.mode = 'network';
   state.selected = null;
+  state.pair = null;
+  networkHistory.length = 0;
   state.keyboardNode = programs[0].id;
   category.value = '';
   first.value = programs[0].id;
   second.value = programs[1].id;
   search.value = '';
   dismissSearch();
-  render();
+  networkView.resetCamera();
+  networkControls.reset();
 });
 category.addEventListener('change', () => {
   state.selected = null;
@@ -559,7 +802,16 @@ try {
   indexNetwork(await response.json());
   $('program-total').textContent = programs.length;
   $('funder-total').textContent = funders.length;
-  $('edge-total').textContent = edges.length;
+  networkView = createFunderView($('force-graph'), {
+    records: byId,
+    groupColors: groups,
+    onFunder: id => select(byId.get(id), window.matchMedia('(max-width: 850px)').matches),
+    onEdge: edge => selectPair(edge, window.matchMedia('(max-width: 850px)').matches),
+    onClear: clearNetworkSelection,
+  });
+  networkControls = makeNetworkControls($('network-control-panel'), programs, funders, handleNetworkChange);
+  networkProjection = networkControls.getState();
+  $('edge-total').textContent = networkProjection.edges.length;
   for (const group of Object.keys(groups)) category.append(option(group, group));
   for (const program of programs) {
     first.append(option(program.id, program.shortName));
@@ -573,9 +825,9 @@ try {
   render();
   layout();
   new ResizeObserver(layout).observe(graph);
-  for (const control of [search, $('reset'), $('explore-mode'), $('compare-mode'), category]) control.disabled = false;
+  for (const control of [search, $('reset'), $('network-mode'), $('explore-mode'), $('compare-mode'), category]) control.disabled = false;
 } catch (error) {
   $('load-error').hidden = false;
-  for (const control of [search, $('reset'), $('explore-mode'), $('compare-mode'), category]) control.disabled = true;
+  for (const control of [search, $('reset'), $('network-mode'), $('explore-mode'), $('compare-mode'), category]) control.disabled = true;
   console.error(error);
 }
